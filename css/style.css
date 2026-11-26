@@ -1834,13 +1834,9 @@ ul.tick li::before {
 }
 
 /* ---------- Mannschaften */
+/* Saison-Leiste scrollt mit der Seite mit (nicht mehr oben festgehalten) */
 .season {
-  position: sticky;
-  top: var(--hh);
-  z-index: 20;
-  background: rgba(255,255,255,.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1893,9 +1889,6 @@ ul.tick li::before {
 }
 
 @media(max-width:900px) {
-  .season {
-    position: static;
-  }
   .jump {
     order: 3;
     width: 100%;
@@ -1904,7 +1897,7 @@ ul.tick li::before {
 
 .tgroup {
   padding: 88px 0;
-  scroll-margin-top: 140px;
+  scroll-margin-top: 100px;
 }
 
 .tgroup .head p {
