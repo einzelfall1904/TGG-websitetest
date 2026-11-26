@@ -38,6 +38,13 @@ function textZuHtml(t) {
   t = String(t ?? '').replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').trim();
   if (!t) return '';
   let s = h(t);
+  // Links mit eigenem Text: [Turnier-Video ansehen](videos/turnier.mp4) – vorübergehend durch Platzhalter ersetzt,
+  // damit die folgenden Regeln die Adresse nicht verändern. Internetadressen und Dateien öffnen in einem neuen Tab.
+  const links = [];
+  s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (_, text, ziel) => {
+    links.push([text, linkZiel(ziel)]);
+    return `\u0000L${links.length - 1}\u0000`;
+  });
   s = s.replace(/ – /g, `${NB}– `);
   s = s.replace(/(\d+\.?) (Uhr|Jahre?n?|Euro|€|%|Plätze|Platz|Mannschaften|Meter|km|Stunden?|Minuten|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![\p{L}\d])/gu, `$1${NB}$2`);
   s = s.replace(/TG Gold-Weiß/g, 'TG<NBSP><span class="nw">Gold-Weiß</span>');
@@ -51,6 +58,11 @@ function textZuHtml(t) {
   s = s.replace(/(?<![\w.+-])([\w.+-]+@[\w-]+\.[\w.-]+\w)(?![\w])/g, '<a href="mailto:$1">$1</a>');
   s = s.replace(/(?<!href=")\b(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   s = s.replace(/<NBSP>/g, NB);
+  s = s.replace(/\u0000L(\d+)\u0000/g, (_, i) => {
+    const [text, ziel] = links[i];
+    const neuerTab = /^https?:/i.test(ziel) || /\.(mp4|mov|webm|pdf)(\?|#|$)/i.test(ziel);
+    return `<a href="${ziel}"${neuerTab ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
+  });
   return s.replace(/\n/g, '<br>\n');
 }
 
