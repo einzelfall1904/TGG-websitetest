@@ -781,9 +781,11 @@ section {
   z-index: 2;
 }
 
+/* Zwei Spalten: links Probetraining (über zwei Zeilen), rechts „Platz buchen“ und „Mitglied werden“.
+   Für zusätzliche Turnier-Kacheln (.b-cm/.b-pu, Stile unten) wieder auf 1.25fr 1fr 1fr stellen. */
 .bento {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-columns: 1.25fr 1fr;
   grid-template-rows: auto auto;
   gap: 14px;
 }
@@ -1143,6 +1145,50 @@ section {
 
 .panel .btn {
   margin-top: 4px;
+}
+
+/* Bankverbindung mit GiroCode (Kontakt) */
+.panel.bank {
+  display: flex;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.panel.bank .small {
+  font-size: .86rem;
+  color: var(--muted, #5B6B79);
+  max-width: 34ch;
+}
+
+/* GiroCode (Kontakt und Impressum) */
+.girocode {
+  flex: none;
+  width: 140px;
+  height: 140px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.giro {
+  display: flex;
+  align-items: center;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+}
+
+.giro span {
+  font-size: .86rem;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+@media(max-width:480px) {
+  .panel.bank {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .stack {

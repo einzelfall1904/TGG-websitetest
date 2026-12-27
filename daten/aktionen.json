@@ -131,9 +131,7 @@
         "plakat": "saisonabschlussfeier",
         "plakat_alt": "Einladung zur Saisonabschlussfeier am 7. November 2026",
         "plakat_hoehe": 509,
-        "attribute": {
-            "data-app-anmeldung": "e1"
-        }
+        "attribute": {}
     },
     {
         "attribute": [],
@@ -177,9 +175,7 @@
         "plakat": "jahreshauptversammlung",
         "plakat_alt": "Plakat zu Jahreshauptversammlung – Anfang 2027 – genaues Datum folgt",
         "plakat_hoehe": 509,
-        "attribute": {
-            "data-app-anmeldung": "e2"
-        }
+        "attribute": {}
     },
     {
         "attribute": [],

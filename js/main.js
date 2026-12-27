@@ -90,7 +90,7 @@
     button.addEventListener('click', function () {
       var frame = document.createElement('iframe');
       frame.className = box.getAttribute('data-class') || 'map';
-      frame.title = box.getAttribute('data-title') || 'Karte: Feldmarkstraße 200, Gelsenkirchen';
+      frame.title = box.getAttribute('data-title') || 'Karte: Feldmarkstr. 200, Gelsenkirchen';
       frame.src = box.getAttribute('data-src');
       frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
       box.innerHTML = '';

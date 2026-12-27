@@ -68,9 +68,12 @@ function textZuHtml(t) {
 
 /* ---------- Datum */
 const tagVon = (iso) => { const [j, m, t] = iso.split('-').map(Number); return new Date(Date.UTC(j, m - 1, t)); };
+/** Tag immer zweistellig: 3 → „03“ (einheitliche Schreibweise aller Datumsangaben) */
+const tag2 = (d) => String(d.getUTCDate()).padStart(2, '0');
+
 function datumLang(iso, mitJahr = true, mitMonat = true) {
   const d = tagVon(iso);
-  let s = `${WOCHENTAGE[d.getUTCDay()]},${NB}${d.getUTCDate()}.`;
+  let s = `${WOCHENTAGE[d.getUTCDay()]},${NB}${tag2(d)}.`;
   if (mitMonat) s += NB + MONATE[d.getUTCMonth() + 1];
   if (mitJahr) s += NB + d.getUTCFullYear();
   return s;
@@ -94,10 +97,10 @@ function datumKachel(a) {
     if (bis) {
       wt = `${wt.slice(0, 2)}${NB}–${NB}${WOCHENTAGE[bis.getUTCDay()].slice(0, 2)}`;
       const gleich = von.getUTCFullYear() === bis.getUTCFullYear() && von.getUTCMonth() === bis.getUTCMonth();
-      tag = `${von.getUTCDate()}.–${bis.getUTCDate()}.`;
+      tag = `${tag2(von)}.–${tag2(bis)}.`;
       mon = gleich ? MONATE[von.getUTCMonth() + 1] : `${MONATE[von.getUTCMonth() + 1].slice(0, 3)}${NB}/${NB}${MONATE[bis.getUTCMonth() + 1].slice(0, 3)}`;
       jahr = bis.getUTCFullYear();
-    } else { tag = `${von.getUTCDate()}.`; mon = MONATE[von.getUTCMonth() + 1]; jahr = von.getUTCFullYear(); }
+    } else { tag = `${tag2(von)}.`; mon = MONATE[von.getUTCMonth() + 1]; jahr = von.getUTCFullYear(); }
     t.push(`<span class="wt">${h(wt)}</span>`, `<b${bis ? ' class="lang"' : ''}>${h(tag)}</b>`, `<span class="mon">${h(mon)}</span><span class="jahr">${jahr}</span>`);
     if (a.uhrzeit) t.push(`<span class="uhr">${h(uhrText(a.uhrzeit))}</span>`);
   } else {
@@ -113,7 +116,6 @@ function aktionHtml(a, e = '          ') {
   const ende = a.datumOffen ? null : (a.bis || a.datum || null);
   let attr = ` id="${h(id)}"`;
   if (ende) attr += ` data-ende="${h(ende)}"`;
-  if (a.appKennung) attr += ` data-app-anmeldung="${h(a.appKennung)}"`;
 
   let o = `${e}<article class="event ev-poster"${attr}>\n`;
   if (a.plakat) {
@@ -277,7 +279,7 @@ async function main() {
   let aktionen, teams;
   try {
     [aktionen, teams] = await Promise.all([
-      abfrage(`*[_type == "aktion" && defined(titel)]{ titel, datumOffen, datum, bis, uhrzeit, datumText, sortierMonat, motto, beschreibung, ort, anmeldung, weitereAngaben, knoepfe, "kennung": kennung.current, appKennung, "plakatAlt": plakat.alt, "plakat": plakat${BILD.replace(', alt }', ' }')} }`),
+      abfrage(`*[_type == "aktion" && defined(titel)]{ titel, datumOffen, datum, bis, uhrzeit, datumText, sortierMonat, motto, beschreibung, ort, anmeldung, weitereAngaben, knoepfe, "kennung": kennung.current, "plakatAlt": plakat.alt, "plakat": plakat${BILD.replace(', alt }', ' }')} }`),
       abfrage(`*[_type == "mannschaft"] | order(reihenfolge asc){ name, kuerzel, "kennung": kennung.current, "foto": foto${BILD} }`),
     ]);
   } catch (err) {

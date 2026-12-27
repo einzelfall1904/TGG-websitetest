@@ -171,8 +171,12 @@
     var wm = one('.wordmark');
     if (wm) {
       if (Split) {
-        var sw = Split.create(wm, { type: 'chars', mask: 'chars' });
-        gsap.from(sw.chars, { yPercent: 100, duration: 1, stagger: 0.05, ease: 'power4.out', scrollTrigger: { trigger: wm, start: 'top 95%', once: true } });
+        // Maske nur pro Zeile (nicht pro Buchstabe): Wegen des engen Buchstabenabstands würde eine
+        // Buchstaben-Maske die dünne Outline seitlich abschneiden. Nach der Animation wird die
+        // Aufteilung wieder aufgehoben, damit der Schriftzug vollständig sichtbar ist.
+        var sw = Split.create(wm, { type: 'lines,chars', mask: 'lines' });
+        gsap.from(sw.chars, { yPercent: 100, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: function () { sw.revert(); },
+          scrollTrigger: { trigger: wm, start: 'top 95%', once: true } });
       }
       gsap.fromTo(wm, { xPercent: -4 }, { xPercent: 2, ease: 'none', scrollTrigger: { trigger: wm, start: 'top bottom', end: 'bottom top', scrub: true } });
     }
