@@ -9,6 +9,15 @@
    (Mannschaftsführer, Telefon, E-Mail) werden bewusst NICHT übernommen.
    ===================================================================== */
 
+/* ---------- PAUSE-SCHALTER ----------
+   true  = nuLiga wird NICHT abgefragt. Die Mannschaften bleiben so, wie sie in
+           mannschaften.html stehen (weder der Dienstags-Abgleich noch der Netlify-Bau ändern sie).
+           Mannschaftsfotos aus Sanity werden weiterhin eingesetzt.
+   false = automatische Abfrage läuft wieder (dienstags 14 Uhr und bei jedem Neubau).
+   Wieder einschalten: hier false eintragen, speichern – danach auf GitHub unter
+   Actions → „Mannschaften aus nuLiga“ → „Run workflow“ einmal von Hand starten. */
+export const PAUSIERT = true;
+
 const NULIGA = 'https://wtv.liga.nu';
 const VEREIN = '26022';
 const PFAD = '/cgi-bin/WebObjects/nuLigaTENDE.woa/wa/';

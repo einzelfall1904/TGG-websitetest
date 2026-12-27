@@ -2,6 +2,7 @@
 # Mannschaften, Tabellenstand und Links aus nuLiga in mannschaften.html übernehmen.
 # Gibt es eine Änderung, wird sie gespeichert – Netlify veröffentlicht die Website daraufhin neu.
 # Von Hand starten: GitHub → Actions → „Mannschaften aus nuLiga“ → „Run workflow“.
+# PAUSE: Steht in _bau/nuliga.mjs „PAUSIERT = true“, läuft der Abgleich zwar an, ändert aber nichts.
 name: Mannschaften aus nuLiga
 
 on:

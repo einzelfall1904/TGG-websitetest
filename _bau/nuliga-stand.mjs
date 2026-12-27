@@ -7,7 +7,12 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mannschaftenAusNuliga, mannschaftsseite, fotosAusSeite, namensSchluessel } from './nuliga.mjs';
+import { mannschaftenAusNuliga, mannschaftsseite, fotosAusSeite, namensSchluessel, PAUSIERT } from './nuliga.mjs';
+
+if (PAUSIERT) {
+  console.log('nuLiga-Abfrage ist pausiert (PAUSIERT = true in _bau/nuliga.mjs) – nichts zu tun.');
+  process.exit(0);
+}
 
 const datei = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'mannschaften.html');
 const alt = await fs.readFile(datei, 'utf8');

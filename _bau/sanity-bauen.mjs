@@ -14,7 +14,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mannschaftenAusNuliga, mannschaftsseite, namensSchluessel, kuerzel } from './nuliga.mjs';
+import { mannschaftenAusNuliga, mannschaftsseite, namensSchluessel, kuerzel, PAUSIERT } from './nuliga.mjs';
 
 const PROJEKT = 'g6e90jq0';
 const DATENSATZ = 'production';
@@ -222,8 +222,11 @@ async function mannschaftenSchreiben(teams) {
   };
 
   let daten = null;
-  try { daten = await mannschaftenAusNuliga(html); }
-  catch (err) { console.warn(`nuLiga nicht erreichbar (${err.message}) – Mannschaften bleiben wie im Repository.`); }
+  if (PAUSIERT) console.log('nuLiga-Abfrage pausiert – Mannschaften bleiben wie im Repository, nur Fotos werden eingesetzt.');
+  else {
+    try { daten = await mannschaftenAusNuliga(html); }
+    catch (err) { console.warn(`nuLiga nicht erreichbar (${err.message}) – Mannschaften bleiben wie im Repository.`); }
+  }
 
   if (daten) {
     html = mannschaftsseite(html, daten, (name) => {
