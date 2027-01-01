@@ -185,13 +185,15 @@
     /* ---------- 7. Mikroanimationen (nur mit Maus) */
     if (fine) {
       $('.btn.lg, .btn.gold, .cta .btn, .event .btn').forEach(function (btn) {
+        // Die beiden Startknöpfe im Hero folgen der Maus nur ganz leicht (höchstens etwa 5 px) und ohne Nachfedern
+        var ruhig = !!btn.closest('.hero'), fx = ruhig ? 0.04 : 0.25, fy = ruhig ? 0.06 : 0.35;
         var xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3.out' });
         var yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3.out' });
         btn.addEventListener('pointermove', function (e) {
           var r = btn.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+          xTo((e.clientX - r.left - r.width / 2) * fx); yTo((e.clientY - r.top - r.height / 2) * fy);
         });
-        btn.addEventListener('pointerleave', function () { gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' }); });
+        btn.addEventListener('pointerleave', function () { gsap.to(btn, { x: 0, y: 0, duration: ruhig ? 0.3 : 0.7, ease: ruhig ? 'power3.out' : 'elastic.out(1, 0.4)' }); });
       });
       $('.b, .past, .team, .champs li, .winners a, .poster, .tier').forEach(function (card) {
         gsap.set(card, { transformPerspective: 900 });
