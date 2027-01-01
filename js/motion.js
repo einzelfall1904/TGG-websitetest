@@ -38,6 +38,34 @@
       { clipPath: 'inset(0% 0% -20% 0%)', y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'clipPath' });
   }
 
+  // Buchstaben einzeln aufteilen, ohne dass sich ihr Abstand ändert: Der Browser rückt manche Paare enger
+  // zusammen (z. B. „Te“). Einzeln stehende Buchstaben verlieren das, und der Text würde am Ende der Animation
+  // ruckartig zurückspringen. Deshalb vorher messen und den Unterschied als Abstand ausgleichen.
+  function splitChars(el, vars) {
+    var skip = /[\s\u00ad]/, soll = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      for (var i = 0; i < n.length; i++) {
+        if (skip.test(n.data[i])) continue;
+        var g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1);
+        soll.push(g.getBoundingClientRect());
+      }
+    }
+    var s = Split.create(el, vars);
+    var chars = s.chars.filter(function (c) {
+      // Weiches Trennzeichen (&shy;) würde als eigener Buchstabe eine Lücke reißen
+      if (c.textContent === '\u00ad') c.style.display = 'none';
+      return !skip.test(c.textContent);
+    });
+    if (chars.length !== soll.length) return s;
+    var ist = chars.map(function (c) { return c.getBoundingClientRect(); });
+    chars.forEach(function (c, i) {
+      if (!i || Math.abs(soll[i].top - soll[i - 1].top) > 2 || Math.abs(ist[i].top - ist[i - 1].top) > 2) return;
+      var d = (soll[i].left - soll[i - 1].left) - (ist[i].left - ist[i - 1].left);
+      if (Math.abs(d) > 0.05) c.style.marginLeft = d + 'px';
+    });
+    return s;
+  }
+
   var mm = gsap.matchMedia();
   mm.add({ motion: '(prefers-reduced-motion: no-preference)', fine: '(hover: hover) and (pointer: fine)' }, function (ctx) {
     var motion = ctx.conditions.motion, fine = ctx.conditions.fine;
@@ -56,11 +84,9 @@
       });
       tl.to($('.hero-court .court-line'), { strokeDashoffset: 0, duration: 1.6, stagger: 0.12, ease: 'power2.inOut' }, 0);
       var h1 = one('.hero h1');
-      if (h1 && Split) {
-        var s = Split.create(h1, { type: 'words,chars', mask: 'words' });
-        // Weiches Trennzeichen (&shy;) würde als eigener Buchstabe eine Lücke reißen –
-        // während der Animation ausblenden, danach den Originaltext wiederherstellen.
-        s.chars.forEach(function (c) { if (c.textContent === '­') c.style.display = 'none'; });
+      // Nur mit fertig geladener Schrift buchstabenweise, sonst stimmen die gemessenen Abstände nicht
+      if (h1 && Split && (!document.fonts || document.fonts.check('780 16px Archivo', 'Tennis'))) {
+        var s = splitChars(h1, { type: 'words,chars', mask: 'words' });
         tl.from(s.chars, { yPercent: 115, rotate: 8, duration: 0.9, stagger: 0.022, onComplete: function () { s.revert(); } }, 0.15);
       } else if (h1) { tl.add(revealBlock(h1), 0.15); }
       tl.from($('.kicker i'), { scaleX: 0, transformOrigin: 'left center', duration: 0.7 }, 0.1)
@@ -175,7 +201,7 @@
         // Maske nur pro Zeile (nicht pro Buchstabe): Wegen des engen Buchstabenabstands würde eine
         // Buchstaben-Maske die dünne Outline seitlich abschneiden. Nach der Animation wird die
         // Aufteilung wieder aufgehoben, damit der Schriftzug vollständig sichtbar ist.
-        var sw = Split.create(wm, { type: 'lines,chars', mask: 'lines' });
+        var sw = splitChars(wm, { type: 'lines,chars', mask: 'lines' });
         gsap.from(sw.chars, { yPercent: 100, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: function () { sw.revert(); },
           scrollTrigger: { trigger: wm, start: 'top 95%', once: true } });
       }
