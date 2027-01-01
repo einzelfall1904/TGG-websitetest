@@ -1384,43 +1384,116 @@ section {
   padding: 96px 0;
 }
 
-.logos {
+.partner-feld {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* Tennis Point mit Mitgliedervorteil */
+.partner-haupt {
+  display: grid;
+  align-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.partner-haupt img {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+}
+
+.partner-haupt h3 {
+  margin: 0 0 .3em;
+  font-size: 1.2rem;
+}
+
+.partner-haupt p {
+  margin: 0 0 14px;
+  font-size: .95rem;
+}
+
+.partner {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(9,1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px 18px;
 }
 
-@media(max-width:1100px) {
-  .logos {
-    grid-template-columns: repeat(3,1fr);
+.partner a,.partner li > div {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.partner .bild {
+  display: block;
+  aspect-ratio: 5/3;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow .2s;
+}
+
+.partner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.partner .name {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.partner a:hover .bild,.partner a:focus-visible .bild {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.partner a:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media(max-width:1000px) {
+  .partner-feld {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .partner-haupt {
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
   }
 }
 
-.logos li {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--r-s);
-  aspect-ratio: 5/3;
-  display: grid;
-  place-items: center;
-  padding: 14px;
-  overflow: hidden;
-}
-
-.logos img {
-  max-height: 100%;
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: .75;
-  transition: filter .2s,opacity .2s;
-}
-
-.logos li:hover img {
-  filter: none;
-  opacity: 1;
+@media(max-width:620px) {
+  .partner {
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px 12px;
+  }
+  .partner .name {
+    margin-top: 6px;
+    font-size: .8rem;
+  }
+  .partner-haupt {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+  .partner-haupt img {
+    max-width: 170px;
+  }
 }
 
 /* ---------- CTA */

@@ -27,7 +27,7 @@
 
   // Elemente, die beim Scrollen gestaffelt erscheinen
   var REVEAL = ['.b', '.event', '.champs li', '.team', '.past', '.people li', '.reasons li', '.benefits li', '.steps li',
-    '.logos li', '.gallery img', '.sponsor', '.facts > div', '.panel', '.coach', '.winners li', '.contact li', '.docs li',
+    '.partner-haupt', '.partner li', '.gallery img', '.sponsor', '.facts > div', '.panel', '.coach', '.winners li', '.contact li', '.docs li',
     '.faq details', '.framed', '.wide', '.banner', '.map-consent', '.grp', 'ul.tick li', '.tabs', '.draw-head', '.more-t',
     '.note', '.cta .btns .btn', '.cta p', '.tier', '.extras'].join(', ');
 
