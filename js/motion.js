@@ -65,7 +65,8 @@
       } else if (h1) { tl.add(revealBlock(h1), 0.15); }
       tl.from($('.kicker i'), { scaleX: 0, transformOrigin: 'left center', duration: 0.7 }, 0.1)
         .from($('.kicker span, .hero .lead'), { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.1 }, 0.35)
-        .from($('.hero .btns .btn'), { autoAlpha: 0, y: 16, scale: 0.96, duration: 0.6, stagger: 0.08 }, 0.55)
+        // fromTo mit festem Ziel: bei .from() blieben die Knöpfe verkleinert und 16 px zu tief stehen
+        .fromTo($('.hero .btns .btn'), { autoAlpha: 0, y: 16, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.08 }, 0.55)
         .fromTo($('.hero-photo img'), { clipPath: 'inset(100% 0% 0% 0% round 24px)', scale: 1.12 },
           { clipPath: 'inset(0% 0% 0% 0% round 24px)', scale: 1, duration: 1.3, ease: 'expo.out' }, 0.25)
         .from($('.hero-photo figcaption'), { autoAlpha: 0, x: -24, y: 10, duration: 0.7, ease: 'back.out(1.8)' }, 0.95);
@@ -213,7 +214,8 @@
     }
 
     // Nachladende Bilder und Schrift verschieben Positionen – Scroll-Auslöser neu berechnen
-    var refresh = function () { ST.refresh(); };
+    // true = erst nach dem Scrollen neu berechnen, sonst bricht ein nachladendes Bild den Sprung zu „Termine“ ab
+    var refresh = function () { ST.refresh(true); };
     $('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', refresh, { once: true }); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   });

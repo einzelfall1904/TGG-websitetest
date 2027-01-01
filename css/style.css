@@ -63,7 +63,7 @@
   --navy3: #0A1622;
   --gold: #C9A456;
   --gold2: #DDBE7A;
-  --gold-d: #94742C;
+  --gold-d: #876824;
   --live: #1FAE68;
   --r-l: 24px;
   --r: 16px;
@@ -296,6 +296,19 @@ nav ul.main {
 
 .main summary::-webkit-details-marker {
   display: none;
+}
+
+/* Schmale Laptops: fünf Menüpunkte in einer Zeile halten */
+@media(min-width:1021px) and (max-width:1180px) {
+  .main > li > a,.main summary {
+    padding: 9px 8px;
+    font-size: .9rem;
+    white-space: nowrap;
+  }
+  .actions .btn {
+    padding-inline: 11px;
+    white-space: nowrap;
+  }
 }
 
 .main summary svg {
@@ -781,11 +794,11 @@ section {
   z-index: 2;
 }
 
-/* Zwei Spalten: links Probetraining (über zwei Zeilen), rechts „Platz buchen“ und „Mitglied werden“.
-   Für zusätzliche Turnier-Kacheln (.b-cm/.b-pu, Stile unten) wieder auf 1.25fr 1fr 1fr stellen. */
+/* Links Probetraining (über zwei Zeilen), rechts oben „Nächster Termin“ über die volle Breite,
+   darunter „Platz buchen“ und „Mitglied werden“ nebeneinander. */
 .bento {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1.25fr .6fr .6fr;
   grid-template-rows: auto auto;
   gap: 14px;
 }
@@ -901,6 +914,35 @@ section {
   transform: rotate(-20deg);
 }
 
+.b-next {
+  grid-column: span 2;
+  background: var(--navy2);
+  color: #fff;
+}
+
+.b-next h3 {
+  color: #fff;
+  margin-top: 0;
+}
+
+.b-next .next-info {
+  color: #C3CFDA;
+  font-size: 1rem;
+}
+
+.b-next .next-info b {
+  display: block;
+  margin-bottom: 2px;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.b-next .more {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
 .b-book img {
   width: 44px;
   height: 44px;
@@ -951,11 +993,21 @@ section {
   .bento {
     grid-template-columns: 1fr;
   }
-  .b-trial {
+  .b-trial,.b-next {
     grid-column: auto;
   }
   .bento-wrap {
     margin-top: -80px;
+  }
+  .b {
+    min-height: 0;
+  }
+  .b-member {
+    min-height: 118px;
+    padding-right: 116px;
+  }
+  .b-member h3 {
+    padding-top: 0;
   }
 }
 
@@ -3514,18 +3566,46 @@ footer ul li:first-child {
   font-size: .78rem;
   font-weight: 700;
 }
-@media (max-width: 700px) {
-  .ev-poster .ev-kal {
-    width: 132px;
-  }
-}
+/* Handy: kleines Plakat links, der Text läuft daneben und darunter weiter */
 @media (max-width: 700px) {
   .ev-poster {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flow-root;
+    padding: 20px;
   }
-  .ev-poster .poster {
-    width: 132px;
+  .ev-poster .poster,
+  .ev-poster .ev-kal {
+    float: left;
+    width: 92px;
+    margin: 2px 16px 12px 0;
+  }
+  .ev-poster .ev-kal {
+    padding: 10px 6px;
+  }
+  .ev-poster .ev-kal b {
+    font-size: 2.3rem;
+  }
+  .ev-poster .ev-kal b.lang {
+    font-size: 1.4rem;
+  }
+  .ev-poster .ev-kal .wt,
+  .ev-poster .ev-kal .jahr,
+  .ev-poster .ev-kal .uhr {
+    font-size: .62rem;
+  }
+  .ev-poster h3 {
+    font-size: 1.3rem;
+    hyphens: auto;
+  }
+  .ev-poster .meta {
+    clear: both;
+    grid-template-columns: auto 1fr;
+    margin-bottom: 0;
+  }
+  .ev-poster .meta dd {
+    margin-bottom: 0;
+  }
+  .ev-poster .meta + .btn {
+    margin-top: 16px;
   }
 }
 
@@ -3590,6 +3670,16 @@ footer ul li:first-child {
 .rb-list .btn {
   margin-top: 6px;
 }
+.rb-mehr {
+  display: none;
+}
+@media (max-width: 700px) {
+  .rb-mehr {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+  }
+}
 @media (max-width: 900px) {
   .rb-list {
     grid-template-columns: 1fr;
@@ -3597,11 +3687,18 @@ footer ul li:first-child {
 }
 @media (max-width: 700px) {
   .rb-list .event {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    padding: 16px;
   }
-  .rb-list .poster {
-    width: 110px;
+  .rb-list .poster,
+  .rb-list .ev-kal {
+    width: 72px;
+    margin-bottom: 0;
+  }
+  .rb-list .event h3 {
+    font-size: 1.1rem;
+  }
+  .rb-kurz .event:nth-child(n+4) {
+    display: none;
   }
   /* auf dem Handy reicht Datum, Titel, Motto und ggf. der Button */
   .rb-list .ev-tag + p,

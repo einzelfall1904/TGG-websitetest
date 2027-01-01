@@ -183,6 +183,22 @@
   var vorbei = [].filter.call(document.querySelectorAll('#termine .event[data-ende]'), function (ev) {
     return ev.getAttribute('data-ende') < stichtag;
   });
+
+  // Kachel „Nächster Termin“ oben auf der Startseite: frühester kommender Termin mit festem Datum
+  var kachel = document.querySelector('.b-next');
+  var naechster = [].filter.call(document.querySelectorAll('#termine .event[data-ende]'), function (ev) {
+    return ev.getAttribute('data-ende') >= stichtag;
+  }).sort(function (a, b) { return a.getAttribute('data-ende') < b.getAttribute('data-ende') ? -1 : 1; })[0];
+  if (kachel && naechster && naechster.querySelector('h3') && naechster.querySelector('.ev-date')) {
+    var titel = document.createElement('b');
+    titel.textContent = naechster.querySelector('h3').textContent;
+    var info = kachel.querySelector('.next-info');
+    info.textContent = '';
+    info.appendChild(titel);
+    info.appendChild(document.createTextNode(naechster.querySelector('.ev-date').textContent));
+    kachel.querySelector('h3').textContent = 'Nächster Termin';
+  }
+
   if (!vorbei.length) return;
 
   vorbei.sort(function (a, b) { return a.getAttribute('data-ende') < b.getAttribute('data-ende') ? 1 : -1; });
@@ -191,6 +207,23 @@
     liste.appendChild(ev);
   });
   box.hidden = false;
+
+  // Auf dem Handy zunächst nur die drei jüngsten zeigen, der Rest erscheint per Knopf (Stile: .rb-kurz, .rb-mehr)
+  if (vorbei.length > 3) {
+    var mehr = document.createElement('button');
+    mehr.type = 'button';
+    mehr.className = 'btn ghost rb-mehr';
+    mehr.textContent = 'Alle ' + vorbei.length + ' vergangenen Aktionen zeigen';
+    liste.classList.add('rb-kurz');
+    liste.parentNode.appendChild(mehr);
+    mehr.addEventListener('click', function () {
+      liste.classList.remove('rb-kurz');
+      mehr.remove();
+      vorbei[3].tabIndex = -1;
+      vorbei[3].focus({ preventScroll: true });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  }
 })();
 
 /* ---------- 9. Chronik: Jahrzehnt-Leiste markiert das aktuelle Jahrzehnt ---------- */
@@ -211,4 +244,21 @@
     entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
   }, { rootMargin: '-35% 0px -60% 0px' });
   [].forEach.call(document.querySelectorAll('.chr-dec'), function (d) { io.observe(d); });
+})();
+/* ---------- 9. Von einer Unterseite zu „Termine“ springen ----------
+   Während die Startseite noch lädt, kann die Animation den Sprung zu index.html#termine abbrechen.
+   Darum nach dem Laden noch einmal hinspringen – außer der Besucher scrollt oder tippt schon selbst. */
+(function () {
+  if (location.hash !== '#termine') return;
+  var ziel = document.getElementById('termine');
+  if (!ziel) return;
+  var selbst = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (e) {
+    window.addEventListener(e, function () { selbst = true; }, { once: true, passive: true });
+  });
+  var springen = function () { if (!selbst) ziel.scrollIntoView({ behavior: 'instant' }); };
+  window.addEventListener('load', function () {
+    springen();
+    setTimeout(springen, 500);
+  });
 })();
