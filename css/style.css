@@ -4296,7 +4296,7 @@ dialog.lightbox img {
 header.top .progress {
   position: absolute;
   left: 0;
-  right: 0;
+  right: 1px; /* 1 px Luft: sonst rundet der Browser die Linie über den Rand (waagerechter Scrollbalken) */
   bottom: -1px;
   height: 2px;
   background: var(--gold);
